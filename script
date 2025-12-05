@@ -1,0 +1,41 @@
+from PIL import Image  # pip install pillow
+import numpy as np
+
+# Nom du fichier dans le même dossier que ton script
+FILENAME = "mon_image.png"
+
+# Ouvrir l'image en niveaux de gris
+img = Image.open(FILENAME).convert("L")  # "L" = grayscale
+
+
+
+# Dimensions
+width, height = img.size
+
+# Création de la double liste : chaque pixel → valeur 0–255
+pixels = [
+    [img.getpixel((x, y)) for x in range(width)]
+    for y in range(height)
+]
+
+# Affichage de la liste
+#print(pixels)
+
+
+
+def reverse_columns(matrix):
+    return [row[::-1] for row in matrix]
+
+#result = reverse_columns(pixels)
+
+
+
+result = reverse_columns(pixels)
+
+
+def show_matrix_as_image(matrix):
+    arr = np.array(matrix, dtype=np.uint8)  # convert list → numpy array
+    img = Image.fromarray(arr, mode="L")   # "L" = grayscale
+    img.show()
+
+show_matrix_as_image(result)
